@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মায়া (MAYA): বাংলা ভয়েস সহকারী</title>
+<meta name="description" content="MAYA: উইন্ডোজ ল্যাপটপের জন্য বাংলা ভয়েস সহকারী। ফ্রি ডাউনলোড। Free Bengali voice assistant for Windows.">
+<link rel="icon" href="maya.webp">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#070b16;color:#dfe8f7;font:17px/1.7 "Nirmala UI","Noto Sans Bengali",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:48px 20px}
+header{text-align:center}
+img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #29c5f6}
+h1{margin:16px 0 4px;font-size:36px;line-height:1.3}
+h2{margin:44px 0 10px;font-size:22px}
+.get{display:inline-block;margin:22px 0 8px;padding:14px 30px;border-radius:10px;background:#29c5f6;color:#04121b;font-weight:700;font-size:19px;text-decoration:none}
+.get:hover,.get:focus-visible{background:#7bdefb}
+small,.soft{color:#9db0cc}
+a{color:#6fd6fa}
+li{margin:6px 0}
+article{border-top:1px solid #22304b;padding:14px 0}
+article h3{margin:0;font-size:18px}
+article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="maya.webp" alt="মায়া">
+<h1>মায়া</h1>
+<p>উইন্ডোজ ল্যাপটপের জন্য বাংলা ভয়েস সহকারী<br><small>A Bengali voice assistant for Windows</small></p>
+<a class="get" href="https://github.com/maya-ai-bangla/maya/releases/latest/download/MAYA-Setup.exe">মায়া নামান</a><br>
+<small>Windows 10 / 11 (64-bit) · প্রায় ১৪৫ MB · ফ্রি</small>
+</header>
+<h2>কীভাবে বসাবেন</h2>
+<ol>
+<li>ফাইলটা নামিয়ে খুলুন। নির্মাতার কেনা সার্টিফিকেট নেই, তাই উইন্ডোজ "অচেনা অ্যাপ" বলে সতর্ক করতে পারে।</li>
+<li>নিজের নাম, ইমেইল আর নতুন একটা পাসওয়ার্ড দিন। এগুলো আপনার ল্যাপটপেই থাকে।</li>
+<li><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a> থেকে নিজের ফ্রি AI Key নিয়ে বসান।</li>
+</ol>
+<h2>আপনার তথ্য</h2>
+<p>চ্যাট আর স্মৃতি আপনার ল্যাপটপেই জমা থাকে, মায়ার নির্মাতা তা দেখতে পান না। উত্তর তৈরি করতে আপনার প্রশ্ন Google-এর AI-এ যায়, আর কথা বলার জন্য লেখাটা Microsoft বা Google-এর ভয়েস সেবায় যায়।</p>
+<p>কোন কোন ডিভাইসে মায়া চলছে তা জানতে মায়া নির্মাতার তালিকায় শুধু তিনটা জিনিস পাঠায়: ল্যাপটপের একটা আইডি (উইন্ডোজের মেশিন নম্বর থেকে বানানো, উল্টো করে বের করা যায় না), মায়ার ভার্সন আর ব্যবহারের তারিখ। খারাপ কাজে ব্যবহার করলে নির্মাতা সেই ডিভাইসে মায়া বন্ধ করে দিতে পারেন। তাতে আপনার ফাইল বা চ্যাট মোছে না।</p>
+<p><small>MAYA sends her maker only a device ID, her version and the dates of use, and can be switched off on a device that is used for harm.</small></p>
+<h2>ঘোষণা ও আপডেট</h2>
+<div id="posts"><p class="soft">এখনো কোনো ঘোষণা নেই।</p></div>
+</main>
+<script>
+fetch('channel.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(sealed => {
+  const posts = sealed ? JSON.parse(sealed.body).posts : []
+  if (!posts.length) return
+  document.getElementById('posts').replaceChildren(...posts.slice(0, 20).map(post => {
+    const box = document.createElement('article')
+    const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; box.append(e) }
+    add('h3', post.title + (post.version ? ` (ভার্সন ${post.version})` : ''))
+    add('p', post.text)
+    add('small', new Date(post.time * 1000).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }))
+    return box
+  }))
+}).catch(() => {})
+</script>
+</body>
+</html>
